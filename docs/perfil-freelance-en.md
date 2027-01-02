@@ -49,7 +49,7 @@ I run G-TECH SYSTEMS, a small engineering and software company in Palmas, Brazil
 
 Today I build n8n workflows, chatbots and internal tools for small teams. One example is a video channel that runs on its own: script, narration, editing and daily publishing to three platforms, orchestrated by n8n and controlled through a FastAPI panel.
 
-I take remote projects from clients abroad, starting with a fixed-scope first job. Invoices come from a registered Brazilian company and can be paid in GBP, EUR or USD.
+I already work remotely for a client in the United Kingdom, and I take new projects from clients abroad, starting with a fixed-scope first job. Invoices come from a registered Brazilian company and can be paid in GBP, EUR or USD.
 
 Case studies: https://rennangalvao.github.io/en/
 Contact: gtech.instrumentacao@gmail.com
