@@ -49,12 +49,6 @@ export const CANAL = {
 export const EN = {
   emailLink: `mailto:${CONTATO.email}?subject=` + encodeURIComponent("Project enquiry"),
   whatsappLink: waLink("Hi G-TECH, I saw your portfolio and would like to talk about a project."),
-  painel: [
-    ["Content pipeline", "running daily"],
-    ["n8n workflows", "9 active"],
-    ["Control API tests", "66 passing"],
-    ["Commit review", "about 1 s"],
-  ],
   servicos: [
     { titulo: "Workflow automation with n8n", texto: "Self-hosted or cloud n8n with webhooks, schedules, retries and alerts, so a failed step tells you instead of failing quietly." },
     { titulo: "AI agents and chatbots", texto: "WhatsApp and Telegram bots that answer customers, take orders and hand over to a person when they should." },

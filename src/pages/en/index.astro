@@ -11,7 +11,6 @@ import { EMPRESA, CONTATO, EN } from "../../data/site.mjs";
 	<header class="hero" slot="topo">
 		<div class="wrap hero-grade">
 			<div>
-				<img class="selo" src="/logo-340.webp" alt="G-TECH SYSTEMS logo" width="128" height="128" fetchpriority="high" />
 				<span class="rotulo">G-TECH SYSTEMS · Brazil</span>
 				<h1>Automation and AI agents you can see running</h1>
 				<p class="lead">
@@ -22,16 +21,9 @@ import { EMPRESA, CONTATO, EN } from "../../data/site.mjs";
 					<a class="btn" href="#work">See the work</a>
 				</div>
 			</div>
-			<dl class="painel" aria-label="Systems running today">
-				{
-					EN.painel.map(([nome, estado]) => (
-						<div>
-							<dt>{nome}</dt>
-							<dd>{estado}</dd>
-						</div>
-					))
-				}
-			</dl>
+			<div class="selo">
+				<img src="/logo-340.webp" srcset="/logo-340.webp 340w, /logo-680.webp 680w" sizes="(min-width: 860px) 320px, 240px" alt="G-TECH SYSTEMS" width="320" height="320" fetchpriority="high" />
+			</div>
 		</div>
 	</header>
 
@@ -161,11 +153,15 @@ import { EMPRESA, CONTATO, EN } from "../../data/site.mjs";
 		grid-template-columns: 1fr;
 	}
 	.selo {
-		width: 128px;
+		justify-self: center;
+		max-width: 260px;
 		background: #f4f7f9;
-		border-radius: 18px;
-		padding: 5px;
-		margin-bottom: 24px;
+		border-radius: 28px;
+		padding: 10px;
+		box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+	}
+	.selo img {
+		border-radius: 20px;
 	}
 	.btn-principal {
 		background: var(--ciano);
@@ -174,32 +170,6 @@ import { EMPRESA, CONTATO, EN } from "../../data/site.mjs";
 	}
 	.btn-principal:hover {
 		background: #55c6f0;
-	}
-	.painel {
-		margin: 0;
-		background: var(--sup);
-		border: 1px solid var(--borda);
-		border-radius: var(--raio);
-		padding: 8px 20px;
-		font: 500 0.9rem/1.4 var(--mono);
-	}
-	.painel div {
-		display: flex;
-		justify-content: space-between;
-		gap: 16px;
-		padding: 12px 0;
-		border-bottom: 1px solid var(--borda);
-	}
-	.painel div:last-child {
-		border-bottom: 0;
-	}
-	.painel dt {
-		color: var(--sec);
-	}
-	.painel dd {
-		margin: 0;
-		color: var(--agua);
-		text-align: right;
 	}
 
 	.caso {
@@ -319,6 +289,9 @@ import { EMPRESA, CONTATO, EN } from "../../data/site.mjs";
 	@media (min-width: 860px) {
 		.hero-grade {
 			grid-template-columns: 1.4fr 1fr;
+		}
+		.selo {
+			max-width: 340px;
 		}
 		.caso {
 			grid-template-columns: 1fr 1.6fr;
