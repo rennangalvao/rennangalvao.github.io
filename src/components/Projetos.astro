@@ -9,7 +9,7 @@ import { PROJETOS } from "../data/site.mjs";
 		<div class="grade">
 			{
 				PROJETOS.map((p) => (
-					<article class="cartao projeto">
+					<article class="cartao">
 						<h3>{p.titulo}</h3>
 						<p>{p.texto}</p>
 					</article>
@@ -18,9 +18,3 @@ import { PROJETOS } from "../data/site.mjs";
 		</div>
 	</div>
 </section>
-
-<style>
-	.projeto {
-		border-left: 3px solid var(--agua);
-	}
-</style>
