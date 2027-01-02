@@ -63,16 +63,16 @@ export const EN = {
   ],
   casos: [
     {
-      rotulo: "Content pipeline · in production since October 2026",
+      rotulo: "Content pipeline",
       titulo: "A video channel that produces itself",
       problema: "Publishing a short video every day takes hours of research, scripting, narration and editing. The goal was a channel that stays alive with no daily manual work.",
       feito: "A pipeline picks the topic, writes the script with an LLM, records the narration with text-to-speech, cuts the video with ffmpeg and publishes to YouTube, Instagram and TikTok. n8n runs the schedule, retries failed steps and sends a Telegram alert when something breaks. A FastAPI control panel shows the status of each video and lets the owner pause or resume it.",
-      fatos: ["90+ videos published, one a day", "9 n8n workflows in production", "66 automated tests on the control API"],
+      fatos: ["90+ videos published, one a day since October 2026", "9 n8n workflows in production", "66 automated tests on the control API"],
       stack: ["n8n", "Python", "FastAPI", "Node.js", "PostgreSQL", "ffmpeg", "systemd"],
       link: { href: CANAL.url, texto: "See the channel on YouTube (in Portuguese)" },
     },
     {
-      rotulo: "Developer tooling · internal",
+      rotulo: "Developer tooling",
       titulo: "A code review on every commit, in about a second",
       problema: "Working alone means nobody reads your diff before it ships.",
       feito: "A git hook sends the diff of each commit to an n8n webhook protected by a token. n8n asks an LLM for risks and improvements, and the answer is printed in the terminal. If n8n is down, the commit goes through untouched.",
@@ -80,7 +80,7 @@ export const EN = {
       stack: ["git hooks", "n8n", "Groq API", "bash"],
     },
     {
-      rotulo: "Demo build · recorded end to end",
+      rotulo: "Demo build",
       titulo: "Orders from a web page straight to the owner's Telegram",
       problema: "A snack bar wants orders to arrive in one place, in writing, the moment the customer sends them.",
       feito: "The customer picks items on a web page, presses Order, and the order lands in the owner's Telegram right away. The whole thing was built on video with Claude Code driving n8n through MCP, from an empty workflow to a working bot.",
