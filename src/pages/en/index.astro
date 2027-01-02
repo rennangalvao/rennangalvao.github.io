@@ -1,0 +1,317 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { EMPRESA, CONTATO, EN } from "../../data/site.mjs";
+---
+
+<Layout
+	lang="en"
+	title="G-TECH SYSTEMS · n8n automation and AI agents, built in Brazil"
+	description="n8n workflows, AI chatbots and internal tools that run in production. Real case studies with stack and numbers. Start with a fixed-scope first job."
+>
+	<header class="hero" slot="topo">
+		<div class="wrap hero-grade">
+			<div>
+				<span class="rotulo">G-TECH SYSTEMS · Palmas, Brazil · UTC−3</span>
+				<h1>Automation and AI agents you can see running</h1>
+				<p class="lead">
+					G-TECH SYSTEMS builds n8n workflows, chatbots and internal tools for small teams. The systems below run every day, and each one is listed with its stack and its numbers.
+				</p>
+				<div class="acoes">
+					<a class="btn btn-principal" href={EN.emailLink}>Email about a project</a>
+					<a class="btn" href="#work">See the work</a>
+				</div>
+			</div>
+			<dl class="painel" aria-label="Systems running today">
+				{
+					EN.painel.map(([nome, estado]) => (
+						<div>
+							<dt>{nome}</dt>
+							<dd>{estado}</dd>
+						</div>
+					))
+				}
+			</dl>
+		</div>
+	</header>
+
+	<section id="services" class="alt" aria-labelledby="t-services">
+		<div class="wrap">
+			<span class="rotulo">Services</span>
+			<h2 id="t-services">What you can hire</h2>
+			<div class="grade">
+				{
+					EN.servicos.map((s) => (
+						<article class="cartao">
+							<h3>{s.titulo}</h3>
+							<p>{s.texto}</p>
+						</article>
+					))
+				}
+			</div>
+		</div>
+	</section>
+
+	<section id="work" aria-labelledby="t-work">
+		<div class="wrap">
+			<span class="rotulo">Case studies</span>
+			<h2 id="t-work">Three systems, with the details</h2>
+			{
+				EN.casos.map((c) => (
+					<article class="caso">
+						<div class="caso-lado">
+							<span class="rotulo">{c.rotulo}</span>
+							<h3>{c.titulo}</h3>
+							<ul class="stack" aria-label="Stack">
+								{c.stack.map((t) => <li>{t}</li>)}
+							</ul>
+						</div>
+						<div>
+							<h4>The problem</h4>
+							<p>{c.problema}</p>
+							<h4>What was built</h4>
+							<p>{c.feito}</p>
+							<ul class="fatos">
+								{c.fatos.map((f) => <li>{f}</li>)}
+							</ul>
+							{c.link && (
+								<p class="caso-link">
+									<a href={c.link.href} target="_blank" rel="noopener">{c.link.texto}</a>
+								</p>
+							)}
+						</div>
+					</article>
+				))
+			}
+
+			<h3 class="outros-titulo">More shipped work</h3>
+			<div class="grade">
+				{
+					EN.outros.map((p) => (
+						<article class="cartao projeto">
+							<h4>{p.titulo}</h4>
+							<p>{p.texto}</p>
+						</article>
+					))
+				}
+			</div>
+		</div>
+	</section>
+
+	<section id="process" class="alt" aria-labelledby="t-process">
+		<div class="wrap">
+			<span class="rotulo">Working together</span>
+			<h2 id="t-process">How a project goes</h2>
+			<p class="lead">
+				Working hours in Palmas overlap with the afternoon in the UK and Europe and with most of the day on the US East Coast. Updates are written, so nothing depends on a call.
+			</p>
+			<ol class="passos">
+				{
+					EN.formatos.map((f) => (
+						<li class="cartao">
+							<h3>{f.titulo}</h3>
+							<p>{f.texto}</p>
+						</li>
+					))
+				}
+			</ol>
+		</div>
+	</section>
+
+	<section aria-labelledby="t-about">
+		<div class="wrap">
+			<span class="rotulo">About</span>
+			<h2 id="t-about">An engineering company from Brazil</h2>
+			<p class="lead">
+				{EMPRESA.nome} is a small engineering and software company from Palmas, run by Rennan Galvão. The work began in industrial instrumentation and automation, where a silent failure costs money. The software follows the same rule: every system is monitored, and every failure raises an alert.
+			</p>
+			<dl class="dados">
+				<div><dt>Legal name</dt><dd>{EMPRESA.razao}</dd></div>
+				<div><dt>Company ID (CNPJ)</dt><dd>{EMPRESA.cnpj}</dd></div>
+				<div><dt>Based in</dt><dd>Palmas, Tocantins, Brazil</dd></div>
+				<div><dt>Code</dt><dd><a href="https://github.com/rennangalvao" target="_blank" rel="noopener">github.com/rennangalvao</a></dd></div>
+			</dl>
+		</div>
+	</section>
+
+	<section id="contact" class="alt" aria-labelledby="t-contact">
+		<div class="wrap">
+			<span class="rotulo">Contact</span>
+			<h2 id="t-contact">Tell me what you want to automate</h2>
+			<p class="lead">Describe the task in a few lines. You get a written scope and a fixed price for the first job.</p>
+			<div class="acoes">
+				<a class="btn btn-principal" href={EN.emailLink}>{CONTATO.email}</a>
+				<a class="btn btn-whats" href={EN.whatsappLink} target="_blank" rel="noopener">WhatsApp +{CONTATO.telefone.slice(1).replaceAll("-", " ")}</a>
+			</div>
+		</div>
+	</section>
+</Layout>
+
+<style>
+	.hero {
+		padding-block: clamp(48px, 10vw, 120px) clamp(40px, 8vw, 96px);
+		background:
+			radial-gradient(circle at 85% 10%, rgba(20, 109, 117, 0.35), transparent 55%),
+			radial-gradient(circle at 5% 95%, rgba(6, 160, 210, 0.18), transparent 50%);
+	}
+	.hero-grade {
+		display: grid;
+		gap: 40px;
+		align-items: center;
+		grid-template-columns: 1fr;
+	}
+	.btn-principal {
+		background: var(--ciano);
+		color: #04141d;
+		border-color: transparent;
+	}
+	.btn-principal:hover {
+		background: #55c6f0;
+	}
+	.painel {
+		margin: 0;
+		background: var(--sup);
+		border: 1px solid var(--borda);
+		border-radius: var(--raio);
+		padding: 8px 20px;
+		font: 500 0.9rem/1.4 var(--mono);
+	}
+	.painel div {
+		display: flex;
+		justify-content: space-between;
+		gap: 16px;
+		padding: 12px 0;
+		border-bottom: 1px solid var(--borda);
+	}
+	.painel div:last-child {
+		border-bottom: 0;
+	}
+	.painel dt {
+		color: var(--sec);
+	}
+	.painel dd {
+		margin: 0;
+		color: var(--agua);
+		text-align: right;
+	}
+
+	.caso {
+		display: grid;
+		gap: 20px;
+		grid-template-columns: 1fr;
+		padding-block: 32px;
+		border-top: 1px solid var(--borda);
+	}
+	.caso:first-of-type {
+		margin-top: 32px;
+	}
+	.caso h3 {
+		font-size: 1.45rem;
+		font-weight: 800;
+	}
+	.caso h4 {
+		font: 500 0.8rem var(--mono);
+		color: var(--cobre);
+		text-transform: uppercase;
+		letter-spacing: 0.05em;
+		margin: 0 0 6px;
+	}
+	.caso p {
+		color: var(--sec);
+		max-width: 68ch;
+	}
+	.stack,
+	.fatos {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+	}
+	.stack {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+		margin-top: 16px;
+	}
+	.stack li {
+		font: 500 0.78rem var(--mono);
+		color: var(--sec);
+		border: 1px solid var(--borda);
+		border-radius: 999px;
+		padding: 4px 10px;
+	}
+	.fatos li {
+		padding: 10px 0 10px 16px;
+		border-left: 3px solid var(--agua);
+		margin-bottom: 8px;
+		background: var(--sup);
+		border-radius: 0 8px 8px 0;
+	}
+	.caso-link {
+		margin: 16px 0 0;
+	}
+	.outros-titulo {
+		margin-top: 40px;
+		padding-top: 32px;
+		border-top: 1px solid var(--borda);
+	}
+	.projeto {
+		border-left: 3px solid var(--agua);
+	}
+	.projeto h4 {
+		font-size: 1.15rem;
+		font-weight: 600;
+		margin: 0 0 0.5em;
+	}
+
+	.passos {
+		list-style: none;
+		counter-reset: passo;
+		padding: 0;
+		margin: 32px 0 0;
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+		gap: 16px;
+	}
+	.passos li {
+		counter-increment: passo;
+	}
+	.passos li::before {
+		content: "0" counter(passo);
+		font: 500 0.82rem var(--mono);
+		color: var(--cobre);
+		display: block;
+		margin-bottom: 10px;
+	}
+
+	.dados {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+		gap: 16px;
+		margin: 28px 0 0;
+	}
+	.dados div {
+		background: var(--sup);
+		border: 1px solid var(--borda);
+		border-radius: var(--raio);
+		padding: 18px 20px;
+	}
+	.dados dt {
+		font: 500 0.8rem var(--mono);
+		color: var(--agua);
+		text-transform: uppercase;
+		letter-spacing: 0.05em;
+	}
+	.dados dd {
+		margin: 6px 0 0;
+		overflow-wrap: anywhere;
+	}
+
+	@media (min-width: 860px) {
+		.hero-grade {
+			grid-template-columns: 1.4fr 1fr;
+		}
+		.caso {
+			grid-template-columns: 1fr 1.6fr;
+			gap: 48px;
+		}
+	}
+</style>

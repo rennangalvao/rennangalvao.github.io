@@ -34,3 +34,13 @@ test("nenhum dado privado nos dados nem no site montado", { skip: !proibidos.len
   for (const [onde, texto] of fontes)
     for (const termo of proibidos) assert.ok(!texto.includes(termo), `"${termo}" encontrado em ${onde}`);
 });
+
+test("página em inglês sai com lang, um h1 e os links de idioma", { skip: !existsSync("dist/en/index.html") && "sem build" }, () => {
+  const en = readFileSync("dist/en/index.html", "utf8");
+  const pt = readFileSync("dist/index.html", "utf8");
+  assert.match(en, /<html lang="en"/);
+  assert.equal(en.match(/<h1/g).length, 1);
+  assert.match(en, /rel="canonical" href="https:\/\/rennangalvao\.github\.io\/en\/"/);
+  for (const html of [en, pt]) assert.match(html, /hreflang="en" href="https:\/\/rennangalvao\.github\.io\/en\/"/);
+  assert.match(pt, /<html lang="pt-BR"/);
+});
